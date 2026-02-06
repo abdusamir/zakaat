@@ -1,0 +1,15 @@
+{
+  "name": "Zakat Tracker",
+  "short_name": "Zakat",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#4f7cff",
+  "description": "Track balance and calculate Zakat (2.5%).",
+  "icons": [
+    { "src": "./icons/icon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any maskable" }
+  ]
+}
+
+

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Zakat icon">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#1ea052"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#g)"/>
+  <g fill="#ffffff" transform="translate(96,96)">
+    <path d="M256 32H16a16 16 0 0 0-16 16v40a16 16 0 0 0 16 16h160L6 320a16 16 0 0 0 14 24h256a16 16 0 0 0 16-16v-40a16 16 0 0 0-16-16H126L270 56a16 16 0 0 0-14-24z"/>
+  </g>
+</svg>
+
+

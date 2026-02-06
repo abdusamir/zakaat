@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zakat Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <link rel="manifest" href="./manifest.webmanifest?v=5" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="./icons/icon.svg?v=5" />
+    <main class="container">
+      <h1>Zakat Tracker</h1>
+
+      <section class="card">
+        <div class="total-row">
+          <div class="total-left">
+            <span class="label">Total Saved</span>
+            <span id="totalDisplay" class="total">$0.00</span>
+          </div>
+          <div class="due-right">
+            <span class="label">Zakat due</span>
+            <span id="zakatDue" class="due">EGP 0.00</span>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <label for="amount" class="sr-only">Amount</label>
+          <input
+            id="amount"
+            type="number"
+            inputmode="decimal"
+            step="0.01"
+            min="0"
+            placeholder="Enter amount"
+            autocomplete="off"
+          />
+          <div class="bank-group" role="radiogroup" aria-label="Bank">
+            <div class="bank-option">
+              <input type="radio" id="bank-aaib" name="bank" value="AAIB" checked>
+              <label for="bank-aaib">AAIB</label>
+            </div>
+            <div class="bank-option">
+              <input type="radio" id="bank-cib" name="bank" value="CIB">
+              <label for="bank-cib">CIB</label>
+            </div>
+            <div class="bank-option">
+              <input type="radio" id="bank-nbe" name="bank" value="NBE">
+              <label for="bank-nbe">NBE</label>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button id="addBtn" class="btn primary">Add</button>
+            <button id="subBtn" class="btn">Subtract</button>
+          </div>
+        </div>
+
+        <!-- Auto-calculated; button removed -->
+
+        <div class="pay-row">
+          <label for="payAmount" class="sr-only">Zakat payment amount</label>
+          <input
+            id="payAmount"
+            type="number"
+            inputmode="decimal"
+            step="0.01"
+            min="0"
+            placeholder="Enter zakat paid amount"
+            autocomplete="off"
+          />
+          <label for="payNote" class="sr-only">Payment note</label>
+          <input
+            id="payNote"
+            type="text"
+            placeholder="Add note for this payment (required)"
+            autocomplete="off"
+          />
+          <button id="payBtn" class="btn">Record Payment</button>
+        </div>
+
+        <div class="meta-row"><span id="paidMeta" class="meta">Paid so far: EGP 0.00</span></div>
+
+        <div class="backup-row">
+          <button id="exportBtn" class="btn">Export total</button>
+          <input id="importFile" type="file" accept="application/json" class="sr-only" />
+          <button id="importBtn" class="btn">Import</button>
+          <span id="zakatResult" class="status" aria-live="polite"></span>
+          <button id="resetBtn" class="link push-right">Reset total</button>
+        </div>
+      </section>
+
+      <footer class="footer-note">
+        Use Export/Import to move it between browsers or computers.
+      </footer>
+    </main>
+    <aside class="bank-summary" aria-live="polite">
+      <h3>Bank Totals</h3>
+      <div id="bankSummary"></div>
+    </aside>
+    <section class="history container">
+      <h2>History</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Action</th>
+              <th>Amount</th>
+              <th>Bank</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    </script>
+    <script>
+      (function setRuntimeFavicon() {
+        try {
+          const size = 64;
+          const canvas = document.createElement('canvas');
+          canvas.width = size; canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          ctx.fillStyle = '#22c55e';
+          ctx.beginPath(); ctx.arc(size/2, size/2, size*0.44, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 36px Arial, Helvetica, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('Z', size/2, size/2 + 2);
+          const dataUrl = canvas.toDataURL('image/png');
+          const rels = ['icon', 'shortcut icon'];
+          for (const rel of rels) {
+            let link = document.querySelector(`link[rel='${rel}']`);
+            if (!link) { link = document.createElement('link'); link.rel = rel; document.head.appendChild(link); }
+            link.type = 'image/png';
+            link.href = dataUrl;
+          }
+        } catch {}
+      })();
+    </script>
+    <script src="./script.js"></script>
+  </body>
+  </html>
+
+
